@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Smonify</title>
+    <link rel="icon" href="media/Smonify.png" type="image/x-icon">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/music-player.css">
+    <link rel="stylesheet" href="/css/about.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <video autoplay loop muted plays-inline class="back-video">
+        <source src="media/bg.mp4" type="video/mp4">
+    </video>
+    <nav class="nav">
+        <li class="logo"><a href="/home">Smonify</a></li>
+        <li class="<%= title === 'Home' ? 'active' : '' %>"><a href="/home">Home</a></li>
+        <li class="<%= title === 'Category' ? 'active' : '' %>"><a href="/category">Category</a></li>
+        <li class="<%= title === 'Quiz' ? 'active' : '' %>"><a href="/quiz">Quiz</a></li>
+        <li class="<%= title === 'Records' ? 'active' : '' %>"><a href="/records">Records</a></li>
+        <li class="<%= title === 'About Us' ? 'active' : '' %>"><a href="/about">About Us</a></li>
+        <div class="user-section">
+            <span class="user-name" id="userNameDisplay"></span>
+            <li class="logout-btn" onclick="handleLogout()">Logout</li>
+        </div>
+    </nav>
+
+    <script>
+        // Check if user is logged in on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const token = localStorage.getItem('token');
+            const userName = localStorage.getItem('userName');
+            
+            if (!token) {
+                // Redirect to login if not logged in
+                window.location.href = '/';
+            } else {
+                // Display user name if available
+                if (userName) {
+                    document.getElementById('userNameDisplay').textContent = userName;
+                }
+            }
+        });
+
+        // Logout function
+        function handleLogout() {
+            // Call backend logout route to destroy session
+            fetch('/login/logout', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Clear local storage
+                localStorage.removeItem('token');
+                localStorage.removeItem('userName');
+                
+                // Redirect to login page
+                window.location.href = '/login';
+            })
+            .catch(error => {
+                console.error('Logout error:', error);
+                // Even if backend call fails, clear local storage and redirect
+                localStorage.removeItem('token');
+                localStorage.removeItem('userName');
+                window.location.href = '/login';
+            });
+        }
+    </script>

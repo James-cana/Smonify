@@ -1,0 +1,15 @@
+Setup
+
+1. Open MongoDB
+
+2. Create new connection
+
+3. Paster this link in the URL [mongodb://localhost:27017/smonify]
+
+4. Name the connection into [Smonify], color [Green]
+
+5. Click [Create]
+
+6. Run [npm start]
+
+7. Go to this link [http://localhost:3000]

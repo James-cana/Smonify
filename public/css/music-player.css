@@ -1,0 +1,489 @@
+.music-player-wrapper {
+  font-family: 'Circular Std', sans-serif;
+  color: white;
+  /* Ensure the music player doesn't interfere with page scroll */
+  position: relative;
+  z-index: 1;
+}
+
+.music-player-wrapper .player-container {
+  max-width: 460px;
+  width: 50%;
+}
+
+.music-player-wrapper .lyrics-section {
+  max-height: 740px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.player-lyrics-wrapper {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  transition: all 0.3s ease;
+  /* Ensure this container doesn't affect page scroll */
+  position: relative;
+  z-index: 1;
+}
+
+.player-container,
+.lyrics-section {
+  flex: 1;
+  transition: all 0.3s ease;
+}
+
+.lyrics-section {
+  flex: 0 0 0;
+  max-width: 0;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid white;
+  padding: 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.lyrics-section.active {
+  flex: 0 0 400px;
+  max-width: 400px;
+  max-height: 712px;
+  min-height: 600px;
+  padding: 20px;
+  opacity: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  scroll-behavior: smooth;
+  /* Ensure scrolling is contained within this element only */
+  position: relative;
+  isolation: isolate;
+}
+
+.album-carousel {
+  margin-bottom: 20px;
+}
+
+.swiper-slide {
+  width: 400px;
+  height: 400px;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player-interface {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 15px;
+  border: 1px solid white;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.song-info {
+  margin-bottom: 15px;
+}
+
+.song-info h2 {
+  color: #fff;
+  margin: 0;
+  padding: 5px;
+  font-size: 24px;
+}
+
+.song-info a {
+  color: #fff;
+  margin: 5px 0 0;
+  opacity: 0.8;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.progress-bar {
+  background: rgba(255, 255, 255, 0.3);
+  height: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  position: relative;
+  cursor: pointer;
+}
+
+.progress {
+  background: #1db954;
+  height: 100%;
+  border-radius: 5px;
+  width: 0;
+  transition: width 0.1s linear;
+}
+
+.time-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.controls button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 35px;
+  margin: 0 15px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.controls button:hover {
+  transform: scale(1.1);
+}
+
+.play-pause {
+  font-size: 40px;
+}
+
+.shuffle-controls {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+}
+
+.lyrics-toggle {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+}
+
+.shuffle-button,
+.lyrics-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.shuffle-button:hover,
+.lyrics-button:hover {
+  transform: scale(1.1);
+}
+
+.shuffle-button.active {
+  color: #00ff00;
+}
+
+.lyrics-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-align: center;
+  color: #fff;
+}
+
+#lyrics-content {
+  width: 100%;
+  text-align: center;
+  padding: 10px;
+  overflow-wrap: break-word;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 1;
+  min-height: 400px;
+  gap: 5px;
+  scroll-behavior: smooth;
+  position: relative;
+  padding-top: 50px;
+  padding-bottom: 50px;
+  /* Ensure smooth scrolling and better centering */
+  scroll-padding: 50px 0;
+}
+
+.lyric {
+  font-family: 'Circular Std', sans-serif;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 10px;
+  opacity: 0.5;
+  line-height: 1.8;
+  font-size: 16px;
+  white-space: normal;
+  overflow: visible;
+  word-wrap: break-word;
+  word-break: break-word;
+  user-select: none;
+  padding: 8px 16px;
+  max-width: 90%;
+  text-align: center;
+  border-radius: 8px;
+  position: relative;
+  transform: scale(1);
+  cursor: pointer;
+}
+
+.lyric:hover {
+  opacity: 0.8;
+  transform: scale(1.02);
+  background: rgba(29, 185, 84, 0.1);
+  border-radius: 10px;
+}
+
+.lyric:active {
+  transform: scale(0.98);
+}
+
+.lyric.active {
+  background: linear-gradient(135deg, #1db954 0%, #169c46 100%);
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  opacity: 1;
+  color: #fff;
+  padding: 12px 20px;
+  margin: 8px 0;
+  max-width: 90%;
+  white-space: normal;
+  overflow: visible;
+  word-wrap: break-word;
+  word-break: break-word;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(29, 185, 84, 0.4);
+  transform: scale(1.05);
+  z-index: 10;
+  position: relative;
+  animation: lyricPulse 2s ease-in-out infinite;
+  cursor: default;
+}
+
+.lyric.active:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #1db954 0%, #169c46 100%);
+}
+
+.lyric.active::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #1db954, #00ff88, #1db954);
+  border-radius: 16px;
+  z-index: -1;
+  opacity: 0.3;
+  animation: borderGlow 2s ease-in-out infinite;
+}
+
+/* Add a subtle indicator for clickable lyrics */
+.lyric::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: rgba(29, 185, 84, 0.6);
+  transition: width 0.3s ease;
+  border-radius: 1px;
+}
+
+.lyric:hover::after {
+  width: 60%;
+}
+
+.lyric.active::after {
+  display: none;
+}
+
+/* Add focus styles for accessibility */
+.lyric:focus {
+  outline: 2px solid rgba(29, 185, 84, 0.6);
+  outline-offset: 2px;
+}
+
+/* Add a subtle loading animation for lyrics */
+@keyframes lyricLoad {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 0.5;
+    transform: translateY(0);
+  }
+}
+
+.lyric {
+  animation: lyricLoad 0.5s ease-out;
+}
+
+/* Stagger the loading animation for each lyric */
+.lyric:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.lyric:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.lyric:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.lyric:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.lyric:nth-child(5) {
+  animation-delay: 0.5s;
+}
+.lyric:nth-child(6) {
+  animation-delay: 0.6s;
+}
+.lyric:nth-child(7) {
+  animation-delay: 0.7s;
+}
+.lyric:nth-child(8) {
+  animation-delay: 0.8s;
+}
+.lyric:nth-child(9) {
+  animation-delay: 0.9s;
+}
+.lyric:nth-child(10) {
+  animation-delay: 1s;
+}
+
+@keyframes lyricPulse {
+  0%,
+  100% {
+    transform: scale(1.05);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes borderGlow {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.lyric.inactive {
+  opacity: 0.3;
+  transform: scale(0.98);
+}
+
+/* Enhanced scrollbar styling for better visual feedback */
+.lyrics-section::-webkit-scrollbar {
+  width: 8px;
+}
+
+.lyrics-section::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  margin: 5px 0;
+}
+
+.lyrics-section::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(29, 185, 84, 0.6) 0%,
+    rgba(29, 185, 84, 0.3) 100%
+  );
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lyrics-section::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(29, 185, 84, 0.8) 0%,
+    rgba(29, 185, 84, 0.5) 100%
+  );
+}
+
+/* Add smooth transitions for better user experience */
+.lyrics-section {
+  scroll-behavior: smooth;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Add visual feedback when auto-scroll is disabled */
+.lyrics-section.manual-scroll {
+  position: relative;
+}
+
+.lyrics-section.manual-scroll::after {
+  content: 'Auto-scroll paused';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 193, 7, 0.9);
+  color: #000;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 1000;
+  animation: fadeInOut 2s ease-in-out;
+}
+
+@keyframes fadeInOut {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  20%,
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments for better mobile experience */
+@media (max-width: 768px) {
+  .lyric.active {
+    font-size: 16px;
+    padding: 10px 16px;
+    transform: scale(1.02);
+  }
+
+  .lyric {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+
+  #lyrics-content::before,
+  #lyrics-content::after {
+    height: 30vh;
+    min-height: 150px;
+  }
+}

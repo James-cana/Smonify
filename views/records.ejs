@@ -1,0 +1,192 @@
+<%- include('partials/header') %>
+    <link rel="stylesheet" href="/css/records.css">
+
+    <h1>Quiz Records</h1>
+
+    <div class="top-scorers-container">
+        <% const topScorers=results && results.length> 0
+            ? results.sort((a, b) => b.score - a.score).slice(0, 3)
+            : [];
+            %>
+            <div class="top-scorers-grid">
+                <div class="top-scorer-card second-place">
+                    <div class="medal-icon">
+                        🥈
+                    </div>
+                    <div class="scorer-rank">
+                        2nd Place
+                    </div>
+                    <div class="scorer-details">
+                        <p class="scorer-name">
+                            <%= topScorers[1] ? topScorers[1].name : 'Empty' %>
+                                <% if (topScorers[1] && topScorers[1].name===username) { %>
+                                    <span class="you-badge">You</span>
+                                    <% } %>
+                        </p>
+                        <div class="score-highlight">
+                            <%= topScorers[1] ? `${topScorers[1].score}/${topScorers[1].numberOfQuestions}` : '-- / --'
+                                %>
+                        </div>
+                        <p class="scorer-info">
+                            Category: <%= topScorers[1] ? topScorers[1].category : '---' %><br>
+                                Difficulty: <%= topScorers[1] ? topScorers[1].difficulty.charAt(0).toUpperCase() +
+                                    topScorers[1].difficulty.slice(1) : '---' %><br>
+                                    Date: <%= topScorers[1] ? new Date(topScorers[1].date).toLocaleDateString() : '---'
+                                        %>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="top-scorer-card first-place">
+                    <div class="medal-icon">
+                        🏆
+                    </div>
+                    <div class="scorer-rank">
+                        1st Place
+                    </div>
+                    <div class="scorer-details">
+                        <p class="scorer-name">
+                            <%= topScorers[0] ? topScorers[0].name : 'Empty' %>
+                                <% if (topScorers[0] && topScorers[0].name===username) { %>
+                                    <span class="you-badge">You</span>
+                                    <% } %>
+                        </p>
+                        <div class="score-highlight">
+                            <%= topScorers[0] ? `${topScorers[0].score}/${topScorers[0].numberOfQuestions}` : '-- / --'
+                                %>
+                        </div>
+                        <p class="scorer-info">
+                            Category: <%= topScorers[0] ? topScorers[0].category : '---' %><br>
+                                Difficulty: <%= topScorers[0] ? topScorers[0].difficulty.charAt(0).toUpperCase() +
+                                    topScorers[0].difficulty.slice(1) : '---' %><br>
+                                    Date: <%= topScorers[0] ? new Date(topScorers[0].date).toLocaleDateString() : '---'
+                                        %>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="top-scorer-card third-place">
+                    <div class="medal-icon">
+                        🥉
+                    </div>
+                    <div class="scorer-rank">
+                        3rd Place
+                    </div>
+                    <div class="scorer-details">
+                        <p class="scorer-name">
+                            <%= topScorers[2] ? topScorers[2].name : 'Empty' %>
+                                <% if (topScorers[2] && topScorers[2].name===username) { %>
+                                    <span class="you-badge">You</span>
+                                    <% } %>
+                        </p>
+                        <div class="score-highlight">
+                            <%= topScorers[2] ? `${topScorers[2].score}/${topScorers[2].numberOfQuestions}` : '-- / --'
+                                %>
+                        </div>
+                        <p class="scorer-info">
+                            Category: <%= topScorers[2] ? topScorers[2].category : '---' %><br>
+                                Difficulty: <%= topScorers[2] ? topScorers[2].difficulty.charAt(0).toUpperCase() +
+                                    topScorers[2].difficulty.slice(1) : '---' %><br>
+                                    Date: <%= topScorers[2] ? new Date(topScorers[2].date).toLocaleDateString() : '---'
+                                        %>
+                        </p>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Number of Questions</th>
+                <th>Category</th>
+                <th>Difficulty</th>
+                <th>Type</th>
+                <th>Score</th>
+                <th>Date(mm/dd/yy)</th>
+                <th>Action</th>
+            </tr>
+            <% if (results && results.length> 0) { %>
+                <% results.forEach((result)=> { %>
+                    <tr class="<%= result.name === username ? 'current-user-row' : '' %>">
+                        <td>
+                            <%= result.name %>
+                                <% if (result.name===username) { %>
+                                    <span class="you-badge">You</span>
+                                    <% } %>
+                        </td>
+                        <td>
+                            <%= result.numberOfQuestions %>
+                        </td>
+                        <td>
+                            <%= result.category %>
+                        </td>
+                        <td>
+                            <%= result.difficulty.charAt(0).toUpperCase() + result.difficulty.slice(1) %>
+                        </td>
+                        <td>
+                            <%= result.questionType %>
+                        </td>
+                        <td class="<%= result.name === username ? 'current-user-score' : '' %>">
+                            <%= result.score %>
+                        </td>
+                        <td>
+                            <%= new Date(result.date).toLocaleDateString() %>
+                        </td>
+                        <td>
+                            <% if (result.name===username) { %>
+                                <button class="delete-btn" data-record-id="<%= result._id %>"
+                                    onclick="deleteRecord('<%= result._id %>')">
+                                    Delete
+                                </button>
+                                <% } %>
+                        </td>
+                    </tr>
+                    <% }); %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="8">No quiz records found</td>
+                            </tr>
+                            <% } %>
+        </table>
+    </div>
+
+    <script>
+        async function deleteRecord(recordId) {
+            if (!confirm('Are you sure you want to delete this record?')) return;
+
+            try {
+                const response = await fetch(`/records/${recordId}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Remove the row from the table
+                    document.querySelector(`button[data-record-id="${recordId}"]`).closest('tr').remove();
+
+                    // Fetch updated records to refresh the leaderboard
+                    const recordsResponse = await fetch('/records');
+                    const newPage = await recordsResponse.text();
+
+                    // Create a temporary container to parse the HTML
+                    const tempContainer = document.createElement('div');
+                    tempContainer.innerHTML = newPage;
+
+                    // Update the leaderboard
+                    const newLeaderboard = tempContainer.querySelector('.top-scorers-container');
+                    const currentLeaderboard = document.querySelector('.top-scorers-container');
+                    if (newLeaderboard && currentLeaderboard) {
+                        currentLeaderboard.innerHTML = newLeaderboard.innerHTML;
+                    }
+                } else {
+                    alert(data.message || 'Failed to delete record');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to delete record');
+            }
+        }
+    </script>

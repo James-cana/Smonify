@@ -1,0 +1,154 @@
+<%- include('partials/header') %>
+    <style>
+        /* Paragraph Animation */
+        .typing-container p {
+            margin: 0;
+            height: auto;
+        }
+
+        .word-wrapper {
+            display: inline-block;
+            margin-right: 4px;
+            position: relative;
+        }
+
+        .placeholder {
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #cccccc;
+            opacity: 0.3;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+
+        .word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .word-wrapper.animate .placeholder {
+            animation: hidePlaceholder 0.4s ease-out forwards;
+        }
+
+        .word-wrapper.animate .word {
+            animation: showWordWithBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes hidePlaceholder {
+            0% {
+                opacity: 0.3;
+                transform: translateY(0);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes showWordWithBounce {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            70% {
+                opacity: 1;
+                transform: translateY(-3px);
+            }
+
+            85% {
+                transform: translateY(3px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+    <div class="main-container">
+        <div class="content-left">
+            <div class="wrapper">
+                <% const images=[ '/media/artist/wave.jpg' , '/media/artist/chris.jpg' , '/media/artist/billie.jpg'
+                    , '/media/artist/daniel.jpg' , '/media/artist/post.jpg' , '/media/artist/singe.jpg'
+                    , '/media/artist/kendrick.jpg' , '/media/artist/weeknd.jpg' , '/media/artist/eminem.jpg' ]; const
+                    artistNames=[ "Wave to Earth" , "Chris Brown" , "Billie Eilish" , "Daniel Caesar" , "Post Malone"
+                    , "William Singe" , "Kendrick Lamar" , "The Weeknd" , "Eminem" ]; %>
+
+                    <% for(let i=0; i < images.length; i++) { %>
+                        <div>
+                            <img src="<%= images[i] %>" alt="<%= artistNames[i] %>" title="<%= artistNames[i] %>">
+                        </div>
+                        <% } %>
+            </div>
+        </div>
+        <div class="content-right">
+            <h2> Welcome to Smonify – Where Music Comes Alive!
+                <a href="category" style="display: inline-block; transition: all 0.3s ease;"
+                   onmouseover="this.style.transform='translateY(-5px)';"
+                   onmouseout="this.style.transform='translateY(0)';">🎧</a>
+            </h2><br>
+            
+            <div class="typing-container" style="margin-top: -10px; font-weight: 800;">
+                <p data-paragraph="1">Immerse yourself in a world where every beat, melody, and lyric tells a story. At Smonify, we celebrate music in all its forms—whether you're vibing to the latest hip-hop tracks, getting lost in soul-soothing ballads, or diving headfirst into mind-bending experimental sounds. This is more than a platform; it's a home for music lovers, crafted to provide an immersive listening experience tailored to your every mood and moment. Discover. Connect. Experience.</p><br>
+                <p data-paragraph="2" style="margin-top: 10px;">This isn't just listening—it's about feeling the music on a whole new level. From the songs that make you dance to the ones that stir your soul, Smonify helps you uncover sounds that resonate with your life.</p><br>
+                <p data-paragraph="3" style="margin-top: 10px;">Ready to discover your next favorite track? Crank up the volume, and let the rhythm move you. Your new soundtrack is just a click away!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* Paragraph Animation */
+        document.addEventListener('DOMContentLoaded', () => {
+            function wrapWords(element) {
+                const text = element.textContent;
+                element.textContent = '';
+                const words = text.split(' ');
+    
+                words.forEach(word => {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'word-wrapper';
+    
+                    const placeholder = document.createElement('span');
+                    placeholder.textContent = word;
+                    placeholder.className = 'placeholder';
+    
+                    const wordSpan = document.createElement('span');
+                    wordSpan.textContent = word;
+                    wordSpan.className = 'word';
+    
+                    wrapper.appendChild(placeholder);
+                    wrapper.appendChild(wordSpan);
+    
+                    element.appendChild(wrapper);
+                    element.appendChild(document.createTextNode(' '));
+                });
+            }
+    
+            const paragraphs = document.querySelectorAll('.typing-container p');
+            paragraphs.forEach(p => wrapWords(p));
+    
+            async function animateWords(paragraph) {
+                const wrappers = paragraph.querySelectorAll('.word-wrapper');
+                for (let wrapper of wrappers) {
+                    wrapper.classList.add('animate');
+                    await new Promise(resolve => setTimeout(resolve, 60));
+                }
+                return new Promise(resolve => setTimeout(resolve, 500));
+            }
+    
+            async function animateParagraphs() {
+                for (let paragraph of paragraphs) {
+                    await animateWords(paragraph);
+                }
+            }
+    
+            animateParagraphs(); 
+        });
+    </script>
+
+    <%- include('partials/footer') %>

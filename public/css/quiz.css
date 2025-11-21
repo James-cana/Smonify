@@ -1,0 +1,241 @@
+body {
+  color: white;
+  margin: 0;
+  padding: 0;
+}
+
+#quiz-container {
+  background-color: #000;
+  border-radius: 10px;
+  border: 2px solid #fff;
+  max-width: 45%;
+  margin: 40px auto; /* Combined top and bottom margins */
+  padding: 40px;
+  text-align: center;
+  animation: fadeIn 0.5s ease-out;
+  transform-style: preserve-3d;
+}
+
+#quiz-container h1 {
+  font-weight: 900;
+}
+
+.quiz-settings {
+  align-items: center;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.radio-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.radio-container input[type='radio'] {
+  margin-right: 10px; /* Space between radio icon and label */
+  display: none;
+}
+
+.radio-custom {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #4caf50;
+  border-radius: 50%;
+  margin-right: 10px;
+  cursor: pointer;
+  position: relative;
+}
+
+.radio-container input[type='radio']:checked + .radio-custom {
+  background-color: #4caf50;
+}
+
+.radio-container label {
+  background-color: #000;
+  height: auto;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.radio-container label:hover {
+  background-color: #0a7d0a;
+}
+
+.radio-container:hover .radio-custom {
+  background-color: rgba(76, 175, 80, 0.2);
+}
+
+button {
+  background-color: #1db954;
+  border: none;
+  border-radius: 25px;
+  color: white;
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 10px;
+}
+
+button:hover {
+  background-color: #1aa34a;
+}
+
+#quizForm {
+  background-color: #2b2b2b;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+input,
+select {
+  padding: 8px;
+  margin-left: 10px;
+  border-radius: 5px;
+  border: 1px solid #444;
+  background-color: #333;
+  color: white;
+}
+
+#userName {
+  width: 35%;
+}
+
+button#backToCategories {
+  background-color: #333;
+}
+
+/* Modal Styles */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgba(0, 0, 0, 0.7); /* Black background with opacity */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal Content */
+.modal-content {
+  background-color: #2c2c2c;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  width: 80%; /* Adjust width */
+  max-width: 600px; /* Limit max size */
+  text-align: left; /* Align text to the left */
+  overflow-y: auto; /* Handle overflow with scroll if necessary */
+  max-height: 80%; /* Limit height to prevent overflow */
+  color: white; /* Set text color */
+}
+
+/* Modal Text Styling */
+.modal-content h2 {
+  color: #fff;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.modal-content p {
+  line-height: 1.6;
+}
+
+/* Divider */
+.modal-content hr {
+  border: 0;
+  height: 1px;
+  background-color: #ddd;
+  margin: 15px 0;
+}
+
+.modal-content,
+button {
+  text-align: center;
+}
+
+/* Correct and Incorrect Answer Indicators */
+.question-info {
+  color: #ffff00;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.correct,
+.correct-answer,
+.correct-symbol {
+  color: #00ff00;
+  font-weight: bold;
+}
+
+.incorrect,
+.incorrect-answer,
+.incorrect-symbol {
+  color: red;
+  font-weight: bold;
+}
+
+/* Score Display */
+.score {
+  font-size: 48px;
+  font-weight: 900;
+  color: #00ff00;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.percentage-feedback {
+  text-align: center;
+  color: orange;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+/* Answer Cards */
+.answer-card {
+  background-color: #1f1f1f;
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+/* Bottom Buttons */
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.modal-buttons button {
+  background-color: green;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.modal-buttons button:hover {
+  background-color: #0a7d0a;
+}
+
+/* Scrollable Review Container */
+.review-container {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-top: 10px;
+  padding-right: 10px; /* Prevent scrollbar overlap */
+}
